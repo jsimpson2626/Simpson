@@ -182,6 +182,8 @@ ol.steps li{padding-left:58px}
 <ul class="ing" id="ing-pork"></ul>
 <div class="subhead">Rub</div>
 <ul class="ing" id="ing-rub"></ul>
+<div class="subhead">To serve</div>
+<ul class="ing" id="ing-serve"></ul>
 </section>
 
 <section>
@@ -242,6 +244,9 @@ const rub = [
 [2, "tsp", "ground cumin"],
 [1, "tbsp", "olive oil"],
 ];
+const serve = [
+[null, "", "small flour tortillas"],
+];
 
 function fmt(x){
 if(x === null) return "";
@@ -295,6 +300,7 @@ perCountEl.textContent = servings;
 const factor = servings / BASE;
 renderList(document.getElementById('ing-pork'), pork, factor);
 renderList(document.getElementById('ing-rub'), rub, factor);
+renderList(document.getElementById('ing-serve'), serve, factor);
 document.getElementById('minus').disabled = servings <= 1;
 document.getElementById('plus').disabled = servings >= 16;
 }
