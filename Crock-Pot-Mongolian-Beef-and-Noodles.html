@@ -217,9 +217,11 @@ ol.steps li{padding-left:58px}
 </div>
 </section>
 
-<footer>Crock Pot Mongolian Beef and Noodles · scales from 1 to 10 servings</footer>
+<footer>Crock Pot Mongolian Beef and Noodles · scales from 1 to 12 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"lb|chuck roast, thinly sliced":["w",453.6],"tbsp|butter, for searing":["w",14.188],"medium|yellow onion, thinly sliced":["c",150],"cup|low-sodium shoyu (soy sauce)":["l",236.6],"cup|brown sugar":["w",213],"cup|low-sodium beef broth":["l",236.6],"tbsp|minced garlic":["w",8.5],"tbsp|grated ginger":["w",6],"tbsp|sesame oil":["l",14.79],"tbsp|rice vinegar":["l",14.79],"tsp|black pepper":["w",2.292],"tbsp|cornstarch":["w",8],"tbsp|cold water":["l",14.79],"oz|precooked lo mein noodles":["w",28.35],"|green onions, cut into 1-inch pieces":["c",15]},"rate":{},"notes":[[7,"Past 6 servings, sear the beef in more batches. Past about 9, use a 7 to 8 quart crock pot and add about 30 minutes."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 6 servings.
 const BASE = 6;
@@ -276,8 +278,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -290,11 +292,11 @@ if(perCountEl) perCountEl.textContent = servings;
 const factor = servings / BASE;
 fill(document.getElementById('ing0'), g0, factor);
 document.getElementById('minus').disabled = servings <= 1;
-document.getElementById('plus').disabled = servings >= 10;
+document.getElementById('plus').disabled = servings >= 12;
 }
 
 document.getElementById('minus').onclick = () => { if(servings > 1){ servings--; render(); } };
-document.getElementById('plus').onclick = () => { if(servings < 10){ servings++; render(); } };
+document.getElementById('plus').onclick = () => { if(servings < 12){ servings++; render(); } };
 render();
 </script>
 <div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Cook mode">
@@ -356,7 +358,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

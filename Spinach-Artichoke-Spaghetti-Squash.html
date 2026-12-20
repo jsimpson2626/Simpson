@@ -185,7 +185,7 @@ ol.steps li{padding-left:58px}
 <h2>Method</h2>
 <ol class="steps">
 <li><span class="st">Cook the squash</span>Poke the squash all over, place in a microwave-safe dish, and microwave on high 10 minutes. Turn over and cook 10 minutes more, until a knife slips in easily.</li>
-<li><span class="st">Make the filling</span>Preheat the broiler. Cook the shallot in the oil 3 minutes, add the spinach and 1/4 tsp salt and wilt about 2 minutes, then stir in the cream cheese, artichokes, Parmesan, lemon zest and 1/2 tsp pepper until melted.</li>
+<li><span class="st">Make the filling</span>Preheat the broiler. Cook the shallot in the oil 3 minutes, add the spinach and <span class="su" data-q="0.25" data-u="tsp" data-r="1" data-k="w" data-g="6">1/4 tsp</span> salt and wilt about 2 minutes, then stir in the cream cheese, artichokes, Parmesan, lemon zest and <span class="su" data-q="0.5" data-u="tsp" data-r="1" data-k="w" data-g="2.292">1/2 tsp</span> pepper until melted.</li>
 <li><span class="st">Scrape the squash</span>Halve the squashes, discard the seeds, scrape the insides into strands with a fork, and season with a little salt.</li>
 <li><span class="st">Fill and broil</span>Divide the spinach mixture among the halves and broil 3&ndash;4 minutes until browned.</li>
 </ol>
@@ -214,6 +214,8 @@ ol.steps li{padding-left:58px}
 <footer>Spinach &amp; Artichoke Squash Casserole · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"|medium spaghetti squash":["c",1200],"|shallot, finely chopped":["c",40],"tbsp|extra-virgin olive oil":["l",14.79],"cups|packed spinach":["w",45],"oz|reduced-fat cream cheese, softened":["w",28.35],"cup|marinated artichoke hearts, drained and chopped":["w",168],"cup|grated Parmesan":["w",100],"tsp|lemon zest":["w",2]},"rate":{},"notes":[[5,"Past 4 servings you need a second squash. Microwave them one at a time (20 minutes each), or roast them together cut-side down at 400&deg;F for 35 to 40 minutes."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 4 servings.
 const BASE = 4;
@@ -262,8 +264,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -342,7 +344,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

@@ -222,6 +222,8 @@ ol.steps li{padding-left:58px}
 <footer>Garlic Parmesan Chicken Wraps &middot; scales from 1 to 20 wraps</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"g|raw boneless skinless chicken thighs, cut into cubes":["gv",140],"g|raw chicken breast, cut into cubes":["gv",140],"tsp|salt":["w",6],"tsp|chilli flakes":["w",1.792],"tsp|parsley":["w",1.25],"tsp|Italian herbs":["w",1],"tsp|paprika":["w",2.292],"tsp|garlic granules or powder":["w",3.125],"g|grated parmesan":["gv",100],"tsp|olive oil":["l",4.93],"g|cream cheese":["gv",232],"g|light evaporated milk":["gv"],"tsp|garlic powder":["w",3.125],"g|light butter":["gv",227],"|whole wheat wraps":["c",70]},"rate":{},"notes":[[11,"Past 10 wraps, spread the chicken on two sheet pans so it does not crowd. Swap racks halfway and add 3 to 5 minutes."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 10 wraps.
 const BASE = 10;
@@ -286,7 +288,7 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
 let txt = (fmt(scaled) + (unit ? " " + unit : "")).trim();
 if(gPerUnit){
 const us = scaled / gPerUnit;
@@ -294,7 +296,7 @@ let u = usUnit;
 if(u === "cups" && us <= 1.0000001) u = "cup";
 txt += " (" + fmt(us) + " " + u + ")";
 }
-a.textContent = txt;
+a.textContent = txt; SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -375,7 +377,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

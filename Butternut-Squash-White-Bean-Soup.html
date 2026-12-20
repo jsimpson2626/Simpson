@@ -184,7 +184,7 @@ ol.steps li{padding-left:58px}
 <section>
 <h2>Method</h2>
 <ol class="steps">
-<li><span class="st">Cook the squash</span>Peel and cube the neck of the squash (save the base for another use). Cook in 1 tbsp oil in a covered skillet over medium about 8 minutes, stirring.</li>
+<li><span class="st">Cook the squash</span>Peel and cube the neck of the squash (save the base for another use). Cook in <span class="su" data-q="1" data-u="tbsp" data-r="1" data-k="l" data-g="14.79">1 tbsp</span> oil in a covered skillet over medium about 8 minutes, stirring.</li>
 <li><span class="st">Saute aromatics</span>In a Dutch oven, cook the onion in the remaining oil about 6 minutes, then add the garlic and ginger for 1 minute.</li>
 <li><span class="st">Simmer</span>Add the broth, thyme and squash and bring to a boil. Mash the white beans and add them with the chickpeas.</li>
 <li><span class="st">Make the topping</span>Cook the couscous, fluff it, and fold in the pistachios, apricots, cilantro and green onion.</li>
@@ -213,9 +213,11 @@ ol.steps li{padding-left:58px}
 </div>
 </section>
 
-<footer>Butternut Squash &amp; White Bean Soup · scales from 1 to 10 servings</footer>
+<footer>Butternut Squash &amp; White Bean Soup · scales from 1 to 12 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"|large butternut squash":["c",1360],"tbsp|olive oil":["l",14.79],"|onion, chopped":["c",150],"cloves|garlic, finely chopped":["c",4],"|1-inch piece ginger, finely chopped":["c",6],"cups|low-sodium chicken broth":["l",236.6],"sprigs|fresh thyme":["k"],"oz|white beans, rinsed (one can)":["w",28.35],"oz|chickpeas, rinsed (one can)":["w",28.35],"cup|whole-grain couscous":["w",173],"cup|roasted pistachios, chopped":["w",123],"cup|dried apricots, chopped":["w",130],"cup|fresh cilantro, chopped":["w",16],"|green onion, sliced":["c",15]},"rate":{},"notes":[]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 6 servings.
 const BASE = 6;
@@ -268,8 +270,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -282,11 +284,11 @@ if(perCountEl) perCountEl.textContent = servings;
 const factor = servings / BASE;
 fill(document.getElementById('ing0'), g0, factor);
 document.getElementById('minus').disabled = servings <= 1;
-document.getElementById('plus').disabled = servings >= 10;
+document.getElementById('plus').disabled = servings >= 12;
 }
 
 document.getElementById('minus').onclick = () => { if(servings > 1){ servings--; render(); } };
-document.getElementById('plus').onclick = () => { if(servings < 10){ servings++; render(); } };
+document.getElementById('plus').onclick = () => { if(servings < 12){ servings++; render(); } };
 render();
 </script>
 <div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Cook mode">
@@ -348,7 +350,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

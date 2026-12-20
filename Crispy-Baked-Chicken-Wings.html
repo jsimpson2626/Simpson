@@ -218,6 +218,8 @@ ol.steps li{padding-left:58px}
 <footer>Crispy Baked Chicken Wings &middot; scales from 1 to 10 lb of wings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"lb|chicken wings, split into drumettes and flats":["w",453.6],"tsp|baking powder":["w",4],"tsp|kosher salt (half as much table salt by volume)":["w",2.813],"tbsp|unsalted butter":["w",14.188],"tbsp|Frank's RedHot Sauce":["l",14.79]},"rate":{},"notes":[[4,"Past 3 lb, use a second rack and sheet pan so the wings do not touch. Swap racks halfway and add 5 to 10 minutes."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 2 lb of wings.
 const BASE = 2;
@@ -268,10 +270,10 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
 let txt = (fmt(scaled) + (unit ? " " + unit : "")).trim();
 if(unit === "lb"){ txt += " (" + fmt(scaled*453.6) + " g)"; }
-a.textContent = txt;
+a.textContent = txt; SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 ingEl.appendChild(li);
@@ -343,7 +345,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

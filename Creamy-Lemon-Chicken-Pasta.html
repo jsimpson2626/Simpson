@@ -184,7 +184,7 @@ ol.steps li{padding-left:58px}
 <section>
 <h2>Method</h2>
 <ol class="steps">
-<li><span class="st">Cook the pasta</span>Cook the linguine, adding the peas for the last 2 minutes. Reserve 1 cup pasta water, then drain and add to a serving bowl.</li>
+<li><span class="st">Cook the pasta</span>Cook the linguine, adding the peas for the last 2 minutes. Reserve <span class="su" data-q="1" data-u="cup" data-r="1" data-k="l" data-g="236.6">1 cup</span> pasta water, then drain and add to a serving bowl.</li>
 <li><span class="st">Cook the chicken</span>Heat the oil over medium-high, season the chicken, and cook until golden, 4&ndash;5 minutes.</li>
 <li><span class="st">Make the sauce</span>Add the lemon juice, scraping up browned bits, then add the cream cheese and stir until melted. Off the heat, fold in the lemon zest, Parmesan and parsley.</li>
 <li><span class="st">Toss</span>Toss the sauce with the pasta and peas, loosening with reserved pasta water a tablespoon at a time. Serve immediately.</li>
@@ -214,6 +214,8 @@ ol.steps li{padding-left:58px}
 <footer>Creamy Lemon Chicken Pasta · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"oz|whole-grain linguine":["w",28.35],"cup|frozen peas, thawed":["w",134],"tbsp|olive oil":["l",14.79],"oz|boneless skinless chicken breast, in 1-inch chunks":["w",28.35],"cup|fresh lemon juice":["l",236.6],"oz|low-fat cream cheese, cubed":["w",28.35],"tsp|lemon zest":["w",2],"cup|grated Parmesan":["w",100],"cup|flat-leaf parsley, chopped":["w",60]},"rate":{},"notes":[]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 4 servings.
 const BASE = 4;
@@ -262,8 +264,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -342,7 +344,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

@@ -185,7 +185,7 @@ ol.steps li{padding-left:58px}
 <h2>Method</h2>
 <ol class="steps">
 <li><span class="st">Season the venison</span>Toss the venison pieces with the salt and pepper to coat.</li>
-<li><span class="st">Build the base</span>Add the broth (reserving 1/2 cup), balsamic, pomegranate juice, tomato paste and garlic to the slow cooker and stir.</li>
+<li><span class="st">Build the base</span>Add the broth (reserving <span class="su" data-q="0.5" data-u="cup" data-r="1" data-k="l" data-g="236.6">1/2 cup</span>), balsamic, pomegranate juice, tomato paste and garlic to the slow cooker and stir.</li>
 <li><span class="st">Sear and load</span>Sear the venison in oil in a hot skillet, 2&ndash;3 minutes, then add to the slow cooker with the onion, potatoes, carrots and celery. Deglaze the skillet with the reserved broth and pour it in.</li>
 <li><span class="st">Slow cook</span>Cover and cook on LOW 7&ndash;8 hours or HIGH 4&ndash;5 hours.</li>
 <li><span class="st">Thicken and finish</span>Whisk the cornstarch into a cup of the broth, stir it back in with the peas and mushrooms, and cook 10&ndash;15 minutes on HIGH until thickened. Adjust the seasoning.</li>
@@ -214,9 +214,11 @@ ol.steps li{padding-left:58px}
 </div>
 </section>
 
-<footer>Slow Cooker Venison Stew · scales from 1 to 10 servings</footer>
+<footer>Slow Cooker Venison Stew · scales from 1 to 12 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"lb|venison roast, cut into 1-inch pieces":["w",453.6],"tsp|kosher salt":["w",4.792],"tsp|black pepper":["w",2.292],"cups|beef broth, divided":["l",236.6],"tsp|balsamic vinegar":["l",4.93],"cup|pomegranate juice":["l",236.6],"tbsp|tomato paste":["w",16.375],"tbsp|garlic, minced":["w",8.5],"tbsp|olive oil":["l",14.79],"|large yellow onion, diced":["c",225],"stalks|celery, sliced":["c",40],"|carrots, peeled and sliced":["c",61],"|russet potatoes, in 1-inch chunks":["c",213],"oz|baby bella mushrooms, sliced (optional)":["w",28.35],"cup|frozen peas":["w",134],"tbsp|cornstarch":["w",8]},"rate":{},"notes":[[9,"Past 8 servings, use a 7 to 8 quart slow cooker, filled no more than two-thirds, and add about 1 hour on low. Sear the venison in batches."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 6 servings.
 const BASE = 6;
@@ -271,8 +273,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -285,11 +287,11 @@ if(perCountEl) perCountEl.textContent = servings;
 const factor = servings / BASE;
 fill(document.getElementById('ing0'), g0, factor);
 document.getElementById('minus').disabled = servings <= 1;
-document.getElementById('plus').disabled = servings >= 10;
+document.getElementById('plus').disabled = servings >= 12;
 }
 
 document.getElementById('minus').onclick = () => { if(servings > 1){ servings--; render(); } };
-document.getElementById('plus').onclick = () => { if(servings < 10){ servings++; render(); } };
+document.getElementById('plus').onclick = () => { if(servings < 12){ servings++; render(); } };
 render();
 </script>
 <div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Cook mode">
@@ -351,7 +353,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

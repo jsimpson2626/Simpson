@@ -189,10 +189,10 @@ ol.steps li{padding-left:58px}
 <h2>Method</h2>
 <ol class="steps">
 <li><span class="st">Prep the steaks</span>Use cube steak. If you cannot find it, pound round steak to about 1/4 inch thick. Season both sides with salt and pepper.</li>
-<li><span class="st">Set up the breading</span>In one shallow bowl whisk the buttermilk and eggs with 1 tsp salt and 1/2 tsp pepper. In a second bowl combine the flour, onion powder, remaining salt and pepper, and any optional spices.</li>
+<li><span class="st">Set up the breading</span>In one shallow bowl whisk the buttermilk and eggs with <span class="su" data-q="1" data-u="tsp" data-r="0.5" data-k="w" data-g="4.792">1 tsp</span> salt and <span class="su" data-q="0.5" data-u="tsp" data-r="0.5" data-k="w" data-g="2.292">1/2 tsp</span> pepper. In a second bowl combine the flour, onion powder, remaining salt and pepper, and any optional spices.</li>
 <li><span class="st">Double dredge</span>Coat each steak in flour, dip in the egg mixture, then coat in flour again, pressing gently so it sticks. Set on a rack or tray and refrigerate 30 minutes so the coating sets.</li>
 <li><span class="st">Fry</span>Heat the oil to 350&ndash;375&deg;F in a large cast iron or heavy pan, no more than halfway up the sides. Fry in batches 3&ndash;4 minutes per side until golden and crisp. Drain on a rack or paper towels and keep warm.</li>
-<li><span class="st">Make the gravy</span>Heat 2 tbsp of the frying oil in a saucepan over medium-high. Whisk in 2&ndash;3 tbsp of the leftover seasoned flour and cook 3&ndash;4 minutes. Gradually whisk in the milk and simmer until thickened. Season generously with salt and black pepper.</li>
+<li><span class="st">Make the gravy</span>Heat <span class="su" data-q="2" data-u="tbsp" data-r="1" data-k="l" data-g="14.79">2 tbsp</span> of the frying oil in a saucepan over medium-high. Whisk in <span class="su" data-q="2" data-q2="3" data-u="tbsp" data-r="1" data-k="w" data-g="7.5">2&ndash;3 tbsp</span> of the leftover seasoned flour and cook 3&ndash;4 minutes. Gradually whisk in the milk and simmer until thickened. Season generously with salt and black pepper.</li>
 <li><span class="st">Serve</span>Plate the steaks hot with gravy over the top. Mashed potatoes, green beans, cornbread or biscuits on the side.</li>
 </ol>
 </section>
@@ -224,6 +224,8 @@ ol.steps li{padding-left:58px}
 <footer>Country Fried Steak · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"|cube steaks (6 oz each)":["c",170.1],"cups|buttermilk":["l",236.6],"|large eggs":["c",50],"tsp|kosher salt, divided":["w",4.792],"tsp|black pepper, divided":["w",2.292],"cups|all-purpose flour":["w",120],"tsp|onion powder":["w",3.333],"cups|peanut or canola oil, for frying":["l",236.6],"tbsp|reserved frying oil":["l",14.79],"tbsp|leftover seasoned flour (2&ndash;3)":["w",7.5],"cups|whole milk":["l",236.6]},"rate":{"ing0|peanut or canola oil, for frying":0,"ing0|buttermilk":0.5,"ing0|large eggs":0.5,"ing0|kosher salt, divided":0.5,"ing0|black pepper, divided":0.5,"ing0|all-purpose flour":0.5,"ing0|onion powder":0.5},"notes":[[5,"Past 4 steaks, fry in more batches (two per batch in a 12-inch pan) and hold finished steaks on a rack in a 200&deg;F oven. The frying oil stays the same and the dredge scales at half rate."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 4 servings.
 const BASE = 4;
@@ -278,8 +280,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -359,7 +361,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

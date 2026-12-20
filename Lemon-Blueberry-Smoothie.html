@@ -213,6 +213,8 @@ ol.steps li{padding-left:58px}
 <footer>Lemon Blueberry Smoothie · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"cup|frozen blueberries":["w",150],"|ripe banana, frozen":["c",118],"cup|baby kale, packed":["w",30],"cup|unsweetened almond milk":["l",236.6],"cup|chilled green tea":["l",236.6],"tbsp|hemp seeds":["w",10],"tsp|lemon zest":["w",2],"tbsp|lemon juice":["l",14.79],"tsp|honey (optional)":["w",7],"tsp|ground ginger":["w",1.792]},"rate":{},"notes":[[3,"Past 2 servings, blend in batches unless your blender holds 64 oz or more."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 1 servings.
 const BASE = 1;
@@ -261,8 +263,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -341,7 +343,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

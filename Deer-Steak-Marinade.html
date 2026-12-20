@@ -215,6 +215,8 @@ ol.steps li{padding-left:58px}
 <footer>Deer Steak Marinade · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"tbsp|olive oil":["l",14.79],"tbsp|fresh lemon juice":["l",14.79],"tbsp|Worcestershire sauce":["l",14.79],"tbsp|soy sauce":["l",14.79],"cloves|garlic, minced":["c",4],"tsp|ground black pepper":["w",2.292],"lb|venison steak, cut into pieces":["w",453.6]},"rate":{"olive oil":0.5,"fresh lemon juice":0.5,"Worcestershire sauce":0.5,"soy sauce":0.5,"garlic, minced":0.5,"ground black pepper":0.5},"notes":[[5,"Past 4 servings the marinade scales at half rate; it only needs to coat the meat. Turn the bag once or twice."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 4 servings.
 const BASE = 4;
@@ -260,8 +262,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -340,7 +342,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);
