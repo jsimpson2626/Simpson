@@ -221,6 +221,8 @@ ol.steps li{padding-left:58px}
 <footer>Hot Italian Sausage · scales from 1 to 16 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"tsp|fennel seeds (halved from 2 tsp)":["w",2],"tsp|red pepper flakes (halved from 1 1/2 tsp)":["w",1.792],"tsp|sugar":["w",4.167],"tsp|ground black pepper":["w",2.292],"tsp|garlic powder":["w",3.125],"tsp|ground cayenne (red) pepper (halved from 1/2 tsp)":["w",1.792],"lb|ground pork":["w",453.6],"tsp|kosher salt (add right before cooking)":["w",4.792]},"rate":{},"notes":[]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 8 servings.
 const BASE = 8;
@@ -269,8 +271,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -350,7 +352,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

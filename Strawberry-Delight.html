@@ -219,9 +219,11 @@ ol.steps li{padding-left:58px}
 </div>
 </section>
 
-<footer>Strawberry Delight · scales from 1 to 10 servings</footer>
+<footer>Strawberry Delight · scales from 1 to 24 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"cups|flour":["w",120],"sticks|butter":["c",113],"cup|walnuts, chopped":["w",117],"cup|powdered sugar":["w",120],"package|cream cheese":["can",227],"container|Cool Whip":["can",227],"containers|strawberries, quartered":["can",454],"containers|strawberry gel":["can",383]},"rate":{},"notes":[[13,"Past 12 servings, make it in two 9x13 pans (or one half-sheet pan). The crust still bakes about 20 minutes per pan; chill time is the same."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 12 servings.
 const BASE = 12;
@@ -276,8 +278,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -293,11 +295,11 @@ fill(document.getElementById('ing1'), g1, factor);
 fill(document.getElementById('ing2'), g2, factor);
 fill(document.getElementById('ing3'), g3, factor);
 document.getElementById('minus').disabled = servings <= 1;
-document.getElementById('plus').disabled = servings >= 10;
+document.getElementById('plus').disabled = servings >= 24;
 }
 
 document.getElementById('minus').onclick = () => { if(servings > 1){ servings--; render(); } };
-document.getElementById('plus').onclick = () => { if(servings < 10){ servings++; render(); } };
+document.getElementById('plus').onclick = () => { if(servings < 24){ servings++; render(); } };
 render();
 </script>
 <div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Cook mode">
@@ -359,7 +361,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

@@ -184,7 +184,7 @@ ol.steps li{padding-left:58px}
 <section>
 <h2>Method</h2>
 <ol class="steps">
-<li><span class="st">Roast the squash</span>Preheat to 425&deg;F. Seed and slice the squash into 3/4-inch slices, toss with 1 tbsp oil, 1/2 tsp salt and the cayenne, and roast 20&ndash;25 minutes until tender.</li>
+<li><span class="st">Roast the squash</span>Preheat to 425&deg;F. Seed and slice the squash into 3/4-inch slices, toss with <span class="su" data-q="1" data-u="tbsp" data-r="1" data-k="l" data-g="14.79">1 tbsp</span> oil, <span class="su" data-q="0.5" data-u="tsp" data-r="1" data-k="w" data-g="4.792">1/2 tsp</span> salt and the cayenne, and roast 20&ndash;25 minutes until tender.</li>
 <li><span class="st">Cook the chicken</span>Heat the remaining oil over medium-high. Season the chicken and saute until golden and 165&deg;F, 6&ndash;8 minutes per side, then remove.</li>
 <li><span class="st">Make the glaze</span>Add the pomegranate juice to the skillet and cook 1 minute, then add the honey and balsamic and cook until thick and syrupy, 3&ndash;5 minutes.</li>
 <li><span class="st">Finish</span>Brush the chicken with the glaze. Sprinkle the squash with feta, pomegranate seeds and mint, and serve alongside.</li>
@@ -214,6 +214,8 @@ ol.steps li{padding-left:58px}
 <footer>Pomegranate-Honey-Glazed Chicken &amp; Squash · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"|acorn squash (about 1.5 lb)":["c",680],"tbsp|olive oil":["l",14.79],"pinch|cayenne pepper":["k"],"|boneless skinless chicken breasts (6 oz each)":["c",170.1],"cup|pomegranate juice":["l",236.6],"cup|honey":["w",336],"tbsp|balsamic vinegar":["l",14.79],"cup|crumbled feta":["w",150],"cup|pomegranate seeds":["w",174],"bunch|fresh mint, finely chopped":["c",30]},"rate":{},"notes":[[5,"Past 4 servings, roast the squash on two pans and saut&eacute; the chicken in two batches. The glaze takes longer to reduce; go by the syrupy texture, not the clock."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 4 servings.
 const BASE = 4;
@@ -264,8 +266,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -344,7 +346,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

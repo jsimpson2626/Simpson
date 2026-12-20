@@ -191,7 +191,7 @@ ol.steps li{padding-left:58px}
 <ol class="steps">
 <li><span class="st">Heat the oven</span>Preheat to 425&deg;F.</li>
 <li><span class="st">Brown the filling</span>Brown the venison in a large skillet over medium-high heat with the sweet potatoes and onion, breaking it up as it cooks, about 5 minutes. Venison is lean, so add a drizzle of oil if it sticks.</li>
-<li><span class="st">Season</span>Stir in the taco seasoning and 1/2 cup water and cook about 5 minutes, until fragrant. Stir in the salsa and black beans and take it off the heat.</li>
+<li><span class="st">Season</span>Stir in the taco seasoning and <span class="su" data-q="0.5" data-u="cup" data-r="1" data-k="l" data-g="236.6">1/2 cup</span> water and cook about 5 minutes, until fragrant. Stir in the salsa and black beans and take it off the heat.</li>
 <li><span class="st">Roll</span>Microwave the tortillas in 30-second bursts until pliable. Brush one side of each with olive oil, add about 2 tbsp filling down the center, roll up and set seam-side down on a baking sheet.</li>
 <li><span class="st">Crisp</span>Bake 10 minutes, until the tortillas crisp.</li>
 <li><span class="st">Sauce and cheese</span>Spoon the enchilada sauce over top, sprinkle with cheese and bake another 10 minutes, until melted and bubbling.</li>
@@ -227,6 +227,8 @@ ol.steps li{padding-left:58px}
 <footer>Black Bean Sweet Potato Enchiladas · scales from 1 to 12 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"lb|ground venison":["w",453.6],"|medium sweet potatoes, cubed":["c",130],"|yellow onion, chopped":["c",150],"tbsp|taco seasoning":["w",8],"cup|water":["l",236.6],"cup|salsa or salsa verde":["w",256],"cup|canned black beans, drained":["w",172],"|corn tortillas (6-inch)":["c",26],"cups|red enchilada sauce":["w",250],"cups|shredded Mexican cheese blend":["w",113],"|avocados, sliced":["c",136],"cup|fresh cilantro, chopped":["w",16]},"rate":{},"notes":[[7,"Past 6 servings, brown the filling in two batches or a larger pan, and use a second baking dish. The enchiladas need a single layer to crisp; times stay the same."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 6 servings.
 const BASE = 6;
@@ -285,8 +287,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -367,7 +369,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

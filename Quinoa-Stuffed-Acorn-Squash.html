@@ -184,8 +184,8 @@ ol.steps li{padding-left:58px}
 <section>
 <h2>Method</h2>
 <ol class="steps">
-<li><span class="st">Roast the squash</span>Preheat the oven (with a sheet pan inside) to 425&deg;F. Cut 1/2 inch off the pointy end of each squash so it stands, halve and seed each, rub with 1 tbsp oil and season. Roast hollow-side down 25&ndash;30 minutes.</li>
-<li><span class="st">Cook the base</span>Saute the onion in 2 tbsp oil with salt and pepper about 7 minutes, then add the garlic for 2 minutes.</li>
+<li><span class="st">Roast the squash</span>Preheat the oven (with a sheet pan inside) to 425&deg;F. Cut 1/2 inch off the pointy end of each squash so it stands, halve and seed each, rub with <span class="su" data-q="1" data-u="tbsp" data-r="1" data-k="l" data-g="14.79">1 tbsp</span> oil and season. Roast hollow-side down 25&ndash;30 minutes.</li>
+<li><span class="st">Cook the base</span>Saute the onion in <span class="su" data-q="2" data-u="tbsp" data-r="1" data-k="l" data-g="14.79">2 tbsp</span> oil with salt and pepper about 7 minutes, then add the garlic for 2 minutes.</li>
 <li><span class="st">Cook the quinoa</span>Add the quinoa, thyme and water and simmer covered 10 minutes. Stir in the cranberries and simmer 5 minutes more.</li>
 <li><span class="st">Wilt the chard</span>Off the heat, lay the chard on top, cover with a clean towel and the lid, and let stand 10 minutes, then fold it in.</li>
 <li><span class="st">Fill</span>Spoon the quinoa into the squash halves and top with feta if using.</li>
@@ -212,9 +212,11 @@ ol.steps li{padding-left:58px}
 </div>
 </section>
 
-<footer>Quinoa-Stuffed Acorn Squash · scales from 1 to 10 servings</footer>
+<footer>Quinoa-Stuffed Acorn Squash · scales from 1 to 16 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"|small acorn squash (about 4.5 lb)":["c",510.3],"tbsp|olive oil":["l",14.79],"|onion, finely chopped":["c",150],"cloves|garlic, finely chopped":["c",4],"cup|mixed-color quinoa":["w",170],"tsp|fresh thyme leaves":["w",0.792],"cups|water":["l",236.6],"cup|dried cranberries":["w",120],"bunch|Swiss chard, chopped (about 6 cups)":["c",216]},"rate":{},"notes":[[9,"Past 8 servings, roast the squash on two preheated sheet pans and swap racks halfway. Use a wider pot for the quinoa; simmer times stay the same."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 8 servings.
 const BASE = 8;
@@ -264,8 +266,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -278,11 +280,11 @@ if(perCountEl) perCountEl.textContent = servings;
 const factor = servings / BASE;
 fill(document.getElementById('ing0'), g0, factor);
 document.getElementById('minus').disabled = servings <= 1;
-document.getElementById('plus').disabled = servings >= 10;
+document.getElementById('plus').disabled = servings >= 16;
 }
 
 document.getElementById('minus').onclick = () => { if(servings > 1){ servings--; render(); } };
-document.getElementById('plus').onclick = () => { if(servings < 10){ servings++; render(); } };
+document.getElementById('plus').onclick = () => { if(servings < 16){ servings++; render(); } };
 render();
 </script>
 <div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Cook mode">
@@ -344,7 +346,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

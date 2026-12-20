@@ -185,7 +185,7 @@ ol.steps li{padding-left:58px}
 <h2>Method</h2>
 <ol class="steps">
 <li><span class="st">Heat the oven</span>Preheat to 350&deg;F.</li>
-<li><span class="st">Mix</span>Combine the sour cream, pepper, garlic, artichokes, spinach and both cream cheeses until well blended, then stir in 1 cup mozzarella and 2 tbsp Parmesan.</li>
+<li><span class="st">Mix</span>Combine the sour cream, pepper, garlic, artichokes, spinach and both cream cheeses until well blended, then stir in <span class="su" data-q="1" data-u="cup" data-r="1" data-k="w" data-g="112">1 cup</span> mozzarella and <span class="su" data-q="2" data-u="tbsp" data-r="1" data-k="w" data-g="6.25">2 tbsp</span> Parmesan.</li>
 <li><span class="st">Assemble</span>Spoon into a broiler-safe 1 1/2-quart dish and top with the remaining mozzarella and Parmesan.</li>
 <li><span class="st">Bake and broil</span>Bake 30 minutes until bubbly, then broil on high about 3 minutes until lightly browned.</li>
 </ol>
@@ -212,9 +212,11 @@ ol.steps li{padding-left:58px}
 </div>
 </section>
 
-<footer>Spinach Artichoke Dip · scales from 1 to 10 servings</footer>
+<footer>Spinach Artichoke Dip · scales from 1 to 24 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"cup|fat-free sour cream":["w",230],"tsp|black pepper":["w",2.292],"cloves|garlic, minced":["c",4],"oz|artichoke hearts, drained and chopped (one can)":["w",28.35],"oz|frozen chopped spinach, thawed and squeezed dry":["w",28.35],"oz|1/3-less-fat cream cheese, softened":["w",28.35],"oz|fat-free cream cheese, softened":["w",28.35],"oz|part-skim mozzarella, shredded and divided":["w",28.35],"oz|fresh Parmesan, grated and divided":["w",28.35]},"rate":{},"notes":[[13,"Past 12 servings it will not fit the 1&frac12;-quart dish. Use two 1&frac12;-quart dishes at the normal 30 minutes, or one 3-quart dish for 35 to 40 minutes."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 12 servings.
 const BASE = 12;
@@ -262,8 +264,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -276,11 +278,11 @@ if(perCountEl) perCountEl.textContent = servings;
 const factor = servings / BASE;
 fill(document.getElementById('ing0'), g0, factor);
 document.getElementById('minus').disabled = servings <= 1;
-document.getElementById('plus').disabled = servings >= 10;
+document.getElementById('plus').disabled = servings >= 24;
 }
 
 document.getElementById('minus').onclick = () => { if(servings > 1){ servings--; render(); } };
-document.getElementById('plus').onclick = () => { if(servings < 10){ servings++; render(); } };
+document.getElementById('plus').onclick = () => { if(servings < 24){ servings++; render(); } };
 render();
 </script>
 <div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Cook mode">
@@ -342,7 +344,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

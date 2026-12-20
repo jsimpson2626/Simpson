@@ -222,6 +222,8 @@ ol.steps li{padding-left:58px}
 <footer>Gyros &middot; scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"lb|deer burger (or lean ground beef or lamb)":["w",453.6],"tbsp|Greek yogurt":["w",15.313],"tbsp|olive oil":["l",14.79],"|yellow onion, grated with juices":["c",150],"tbsp|minced garlic":["w",8.5],"tbsp|Italian seasoning":["w",3],"tbsp|cumin":["w",6.25],"tbsp|paprika":["w",6.875],"tsp|salt":["w",6],"tsp|pepper":["w",2.292],"|red onion, peeled and cut into chunks":["c",150],"cup|white vinegar":["l",236.6],"cup|water":["l",236.6],"tsp|coarse kosher salt":["w",4.792],"tsp|sugar":["w",4.167]},"rate":{},"notes":[[6,"Past 5 servings, press the meat onto two parchment sheets and bake on two sheet pans, swapping racks and draining both halfway. Broil one pan at a time."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 5 servings.
 const BASE = 5;
@@ -281,8 +283,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -362,7 +364,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

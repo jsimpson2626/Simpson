@@ -187,7 +187,7 @@ ol.steps li{padding-left:58px}
 <section>
 <h2>Method</h2>
 <ol class="steps">
-<li><span class="st">Cook the pasta</span>Bring a large pot of salted water to a boil and cook the pasta until al dente. Reserve about 1/2 cup of pasta water, then drain.</li>
+<li><span class="st">Cook the pasta</span>Bring a large pot of salted water to a boil and cook the pasta until al dente. Reserve about <span class="su" data-q="0.5" data-u="cup" data-r="1" data-k="l" data-g="236.6">1/2 cup</span> of pasta water, then drain.</li>
 <li><span class="st">Brown the beef</span>Heat the oil or butter in a large skillet over medium-high. Add the beef and cook until browned, 5&ndash;7 minutes, seasoning lightly and draining excess grease.</li>
 <li><span class="st">Add the aromatics</span>Reduce the heat to medium. Add the garlic, onion and red pepper flakes and cook 2&ndash;3 minutes until fragrant.</li>
 <li><span class="st">Make the cream base</span>Pour in the broth, scraping up any browned bits. Stir in the heavy cream and cream cheese and simmer 2&ndash;3 minutes until smooth.</li>
@@ -221,6 +221,8 @@ ol.steps li{padding-left:58px}
 <footer>Garlic Cream Pasta with Beef &amp; Spinach · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"oz|penne or farfalle (about 3/4 box)":["w",28.35],"lb|ground beef (85&ndash;90% lean)":["w",453.6],"tbsp|olive oil or butter":["w",14.188],"cloves|garlic, minced":["c",4],"|small onion, finely diced (optional)":["c",100],"tsp|crushed red pepper flakes (optional)":["w",1.792],"cup|heavy cream (or half-and-half)":["l",236.6],"cup|chicken broth":["l",236.6],"oz|cream cheese":["w",28.35],"cup|Parmesan, grated":["w",100],"cups|baby spinach":["w",30]},"rate":{},"notes":[]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 4 servings.
 const BASE = 4;
@@ -275,8 +277,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -356,7 +358,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

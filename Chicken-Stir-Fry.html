@@ -188,7 +188,7 @@ ol.steps li{padding-left:58px}
 <h2>Method</h2>
 <ol class="steps">
 <li><span class="st">Prep everything</span>Cut the chicken into bite-sized pieces and the vegetables into similar-sized pieces. Whisk all the sauce ingredients together in a bowl.</li>
-<li><span class="st">Brown the chicken</span>Heat 1 tbsp oil in a large pan or wok over medium-high. Add the chicken in a single layer and cook until browned, then remove and set aside.</li>
+<li><span class="st">Brown the chicken</span>Heat <span class="su" data-q="1" data-u="tbsp" data-r="1" data-k="l" data-g="14.79">1 tbsp</span> oil in a large pan or wok over medium-high. Add the chicken in a single layer and cook until browned, then remove and set aside.</li>
 <li><span class="st">Cook the vegetables</span>Add the remaining oil and the butter with the broccoli, zucchini, mushrooms, red pepper, onion and carrot. Cook, stirring, until crisp-tender.</li>
 <li><span class="st">Add aromatics</span>Return the chicken, add the garlic and ginger, and cook 1 minute more, stirring.</li>
 <li><span class="st">Sauce it</span>Add the cashews, pour in the sauce, and bring to a boil. Lower the heat and simmer until the sauce thickens and coats everything.</li>
@@ -220,6 +220,8 @@ ol.steps li{padding-left:58px}
 <footer>Chicken Stir Fry · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"lb|chicken breasts or thighs, in bite-sized pieces":["w",453.6],"tbsp|oil, divided":["l",14.79],"tbsp|butter":["w",14.188],"cup|broccoli florets":["w",91],"|zucchini, sliced or cubed":["c",196],"|small carrot, julienned or cubed":["c",50],"oz|mushrooms, sliced":["w",28.35],"|red pepper, cubed":["c",120],"|onion, cubed":["c",150],"cloves|garlic, minced":["c",4],"tsp|fresh ginger, minced":["w",2],"cup|cashews":["w",137],"cup|chicken broth":["l",236.6],"cup|water":["l",236.6],"cup|soy sauce":["l",236.6],"tbsp|honey":["w",21],"tbsp|cornstarch":["w",8]},"rate":{},"notes":[[5,"Past 4 servings, brown the chicken in batches so it sears instead of steaming."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 4 servings.
 const BASE = 4;
@@ -277,8 +279,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -358,7 +360,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

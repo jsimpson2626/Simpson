@@ -185,7 +185,7 @@ ol.steps li{padding-left:58px}
 <h2>Method</h2>
 <ol class="steps">
 <li><span class="st">Cook the garlic</span>Warm the olive oil in a large pan over medium heat and cook the garlic briefly, tossing, until just golden.</li>
-<li><span class="st">Simmer the beans</span>Add the cannellini beans and 1/2 cup water. Season with salt, pepper, Aleppo pepper and cumin, add the tomatoes, and cook about 10 minutes until warmed through.</li>
+<li><span class="st">Simmer the beans</span>Add the cannellini beans and <span class="su" data-q="0.5" data-u="cup" data-r="1" data-k="l" data-g="236.6">1/2 cup</span> water. Season with salt, pepper, Aleppo pepper and cumin, add the tomatoes, and cook about 10 minutes until warmed through.</li>
 <li><span class="st">Finish</span>Stir in the parsley, Parmesan, Pecorino and lemon juice. Drizzle with more olive oil and serve with pita or crusty bread.</li>
 </ol>
 </section>
@@ -215,6 +215,8 @@ ol.steps li{padding-left:58px}
 <footer>Mediterranean White Beans · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"cloves|garlic, minced":["c",4],"tbsp|extra virgin olive oil":["l",14.79],"oz|cannellini beans, drained (two cans)":["w",28.35],"cup|cherry tomatoes, halved":["w",150],"tsp|Aleppo pepper":["w",1.792],"tsp|cumin":["w",2.083],"cup|fresh parsley, chopped":["w",60],"cup|shaved Parmesan":["w",100],"cup|grated Pecorino Romano":["w",100]},"rate":{},"notes":[]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 4 servings.
 const BASE = 4;
@@ -264,8 +266,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -344,7 +346,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);

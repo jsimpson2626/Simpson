@@ -185,7 +185,7 @@ ol.steps li{padding-left:58px}
 <h2>Method</h2>
 <ol class="steps">
 <li><span class="st">Roast the squash</span>Preheat the oven to 425&deg;F. Halve the squash lengthwise, scoop out the seeds, coat the cut sides with spray and season with salt and pepper. Roast cut-side down 25 minutes.</li>
-<li><span class="st">Make the filling</span>Toss the black beans, red pepper, chicken, 1/4 cup salsa and 2 tbsp cheese together.</li>
+<li><span class="st">Make the filling</span>Toss the black beans, red pepper, chicken, <span class="su" data-q="0.25" data-u="cup" data-r="1" data-k="w" data-g="256">1/4 cup</span> salsa and <span class="su" data-q="2" data-u="tbsp" data-r="1" data-k="w" data-g="7.063">2 tbsp</span> cheese together.</li>
 <li><span class="st">Stuff and bake</span>Flip the squash cut-side up, divide the filling between the halves, and top with the remaining cheese. Roast about 20 minutes until tender and bubbly.</li>
 <li><span class="st">Finish</span>Top with avocado and the remaining salsa.</li>
 </ol>
@@ -217,6 +217,8 @@ ol.steps li{padding-left:58px}
 <footer>Tex Mex Stuffed Spaghetti Squash · scales from 1 to 10 servings</footer>
 </div>
 
+<script>window.SU_PAGE={"db":{"|spaghetti squash":["c",1200],"tsp|kosher salt":["w",4.792],"tsp|black pepper":["w",2.292],"cup|low-sodium black beans, rinsed":["w",172],"cup|red bell pepper, finely chopped":["w",149],"oz|rotisserie chicken breast, shredded":["w",28.35],"tbsp|salsa, divided":["w",16],"tbsp|cheddar or colby, shredded, divided":["w",7.063],"|avocado, sliced":["c",136]},"rate":{},"notes":[[3,"Each extra 2 servings is another squash. Past 4, use a second sheet pan and swap racks halfway; times stay the same."]]};</script>
+<script src="units.js"></script>
 <script>
 // Base amounts are calibrated to 2 servings.
 const BASE = 2;
@@ -265,8 +267,8 @@ const a = document.createElement('span'); a.className = 'amt';
 const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
 if(qty === null){ a.textContent = ""; a.style.minWidth = "0"; }
 else {
-const scaled = qty * factor;
-a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim();
+const scaled = SU.q(qty, factor, name, (typeof el !== "undefined" && el) ? el.id : "");
+a.textContent = (fmt(scaled) + (unit ? " " + unit : "")).trim(); SU.set(a, scaled, unit, name);
 }
 li.appendChild(a); li.appendChild(n);
 el.appendChild(li);
@@ -345,7 +347,7 @@ row.appendChild(sa);row.appendChild(sn);out.appendChild(row);
 }
 async function reqWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');E('cook-wake').classList.add('on');wakeLock.addEventListener('release',function(){E('cook-wake').classList.remove('on');});}}catch(e){}}
 function relWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}E('cook-wake').classList.remove('on');}
-function openCook(){idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
+function openCook(){if(window.SU){steps=SU.readSteps();E('cook-total').textContent=steps.length;}idx=0;done={};snapIng();render();cook.classList.add('open');document.body.style.overflow='hidden';reqWake();}
 function closeCook(){cook.classList.remove('open');document.body.style.overflow='';relWake();}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cook.classList.contains('open'))reqWake();});
 E('cook-start').addEventListener('click',openCook);
